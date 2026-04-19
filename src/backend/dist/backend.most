@@ -1,0 +1,205 @@
+// Version: 1.0.0
+type AttendanceRecord__699091857 =
+  {
+    classId : Nat;
+    date : Timestamp__301639476;
+    id : Nat;
+    markedAt : Timestamp__301639476;
+    markedByFacultyId : UserId__158757552;
+    status : AttendanceStatus__1021638340;
+    studentId : UserId__158757552;
+    subjectId : Nat
+  };
+type AttendanceStatus__1021638340 = {#absent; #present};
+type ChatMessage__889840647 =
+  {
+    contextType : Text;
+    id : Nat;
+    response : Text;
+    studentId : UserId__158757552;
+    timestamp : Timestamp__301639476;
+    userQuery : Text
+  };
+type Class__632221247 =
+  {
+    assignedFacultyIds : [UserId__158757552];
+    branch : Text;
+    enrolledStudentIds : [UserId__158757552];
+    id : Nat;
+    name : Text;
+    semester : Nat;
+    subjectIds : [Nat];
+    year : Nat
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type EventRecord__645820569 =
+  {
+    createdAt : Timestamp__301639476;
+    createdBy : Principal;
+    date : Timestamp__301639476;
+    description : Text;
+    endDate : ?Timestamp__301639476;
+    eventType : EventType__417988997;
+    id : Nat;
+    location : Text;
+    organizer : Text;
+    targetAudience : Text;
+    title : Text
+  };
+type EventType__417988997 = {#academic; #cultural; #other; #social; #sports};
+type Faculty__325242655 =
+  {
+    assignedClassIds : [Nat];
+    department : Text;
+    designation : Text;
+    email : Text;
+    id : UserId__158757552;
+    joinDate : Timestamp__301639476;
+    name : Text;
+    phone : Text;
+    principalId : Principal;
+    subjectExpertise : [Text]
+  };
+type FeeRecord__677125963 =
+  {
+    academicYear : Text;
+    description : Text;
+    dueAmount : Float;
+    dueDate : Timestamp__301639476;
+    id : Nat;
+    paidAmount : Float;
+    paymentDate : ?Timestamp__301639476;
+    semester : Nat;
+    status : FeeStatus__1058318181;
+    studentId : UserId__158757552;
+    totalAmount : Float
+  };
+type FeeStatus__1058318181 = {#overdue; #paid; #partial; #pending};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type MarksRecord__574138207 =
+  {
+    academicYear : Text;
+    externalMarks : Float;
+    grade : Text;
+    id : Nat;
+    internalMarks : Float;
+    semester : Nat;
+    studentId : UserId__158757552;
+    subjectId : Nat;
+    totalMarks : Float
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Student__26715999 =
+  {
+    academicYear : Text;
+    branch : Text;
+    classId : Nat;
+    email : Text;
+    enrollmentDate : Timestamp__301639476;
+    id : UserId__158757552;
+    name : Text;
+    phone : Text;
+    photoUrl : Text;
+    principalId : Principal;
+    rollNumber : Text
+  };
+type Subject__220744571 =
+  {
+    branch : Text;
+    code : Text;
+    credits : Nat;
+    facultyId : UserId__158757552;
+    id : Nat;
+    name : Text;
+    semester : Nat
+  };
+type Timestamp__301639476 = Int;
+type UserAccount__389869349 =
+  {
+    createdAt : Timestamp__301639476;
+    isActive : Bool;
+    lastLogin : Timestamp__301639476;
+    linkedId : ?UserId__158757552;
+    principalId : Principal;
+    role : UserRole__451090586
+  };
+type UserId__158757552 = Nat;
+type UserRole__451090586 = {#admin; #faculty; #student};
+actor {
+  stable accounts :
+    {
+      var root : Node__46230540<Principal, UserAccount__389869349>;
+      var size : Nat__490723111
+    };
+  stable attendanceRecords :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?AttendanceRecord__699091857]];
+      var elementIndex : Nat__490723111
+    };
+  stable chatHistory :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ChatMessage__889840647]];
+      var elementIndex : Nat__490723111
+    };
+  stable classes :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Class__632221247]];
+      var elementIndex : Nat__490723111
+    };
+  stable events :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?EventRecord__645820569]];
+      var elementIndex : Nat__490723111
+    };
+  stable faculty :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Faculty__325242655]];
+      var elementIndex : Nat__490723111
+    };
+  stable fees :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?FeeRecord__677125963]];
+      var elementIndex : Nat__490723111
+    };
+  stable var geminiApiKey : Text;
+  stable marks :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?MarksRecord__574138207]];
+      var elementIndex : Nat__490723111
+    };
+  stable var nextAttendanceId : Nat;
+  stable var nextChatId : Nat;
+  stable var nextClassId : Nat;
+  stable var nextEventId : Nat;
+  stable var nextFacultyId : Nat;
+  stable var nextFeeId : Nat;
+  stable var nextMarksId : Nat;
+  stable var nextStudentId : Nat;
+  stable var nextSubjectId : Nat;
+  stable var seedDone : Bool;
+  stable students :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Student__26715999]];
+      var elementIndex : Nat__490723111
+    };
+  stable subjects :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Subject__220744571]];
+      var elementIndex : Nat__490723111
+    }
+};

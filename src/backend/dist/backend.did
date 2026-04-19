@@ -1,0 +1,345 @@
+type UserRole = 
+ variant {
+   admin;
+   faculty;
+   student;
+ };
+type UserProfile = 
+ record {
+   email: text;
+   linkedId: opt UserId;
+   name: text;
+   role: UserRole;
+ };
+type UserId = nat;
+type UserAccount = 
+ record {
+   createdAt: Timestamp;
+   isActive: bool;
+   lastLogin: Timestamp;
+   linkedId: opt UserId;
+   principalId: principal;
+   role: UserRole;
+ };
+type Timestamp = int;
+type SubjectInput = 
+ record {
+   branch: text;
+   code: text;
+   credits: nat;
+   facultyId: UserId;
+   name: text;
+   semester: nat;
+ };
+type Subject = 
+ record {
+   branch: text;
+   code: text;
+   credits: nat;
+   facultyId: UserId;
+   id: nat;
+   name: text;
+   semester: nat;
+ };
+type StudentInput = 
+ record {
+   academicYear: text;
+   branch: text;
+   classId: nat;
+   email: text;
+   enrollmentDate: Timestamp;
+   name: text;
+   phone: text;
+   photoUrl: text;
+   rollNumber: text;
+ };
+type StudentAttendanceSummary = 
+ record {
+   attendedClasses: nat;
+   isAtRisk: bool;
+   percentage: float64;
+   studentId: UserId;
+   studentName: text;
+   subjectId: nat;
+   subjectName: text;
+   totalClasses: nat;
+ };
+type Student = 
+ record {
+   academicYear: text;
+   branch: text;
+   classId: nat;
+   email: text;
+   enrollmentDate: Timestamp;
+   id: UserId;
+   name: text;
+   phone: text;
+   photoUrl: text;
+   principalId: principal;
+   rollNumber: text;
+ };
+type MarksRecord = 
+ record {
+   academicYear: text;
+   externalMarks: float64;
+   grade: text;
+   id: nat;
+   internalMarks: float64;
+   semester: nat;
+   studentId: UserId;
+   subjectId: nat;
+   totalMarks: float64;
+ };
+type MarksInput = 
+ record {
+   academicYear: text;
+   externalMarks: float64;
+   internalMarks: float64;
+   semester: nat;
+   studentId: UserId;
+   subjectId: nat;
+ };
+type FeeStatus = 
+ variant {
+   overdue;
+   paid;
+   partial;
+   pending;
+ };
+type FeeRecord = 
+ record {
+   academicYear: text;
+   description: text;
+   dueAmount: float64;
+   dueDate: Timestamp;
+   id: nat;
+   paidAmount: float64;
+   paymentDate: opt Timestamp;
+   semester: nat;
+   status: FeeStatus;
+   studentId: UserId;
+   totalAmount: float64;
+ };
+type FeePaymentInput = 
+ record {
+   amount: float64;
+   feeId: nat;
+   paymentDate: Timestamp;
+ };
+type FeeInput = 
+ record {
+   academicYear: text;
+   description: text;
+   dueDate: Timestamp;
+   semester: nat;
+   studentId: UserId;
+   totalAmount: float64;
+ };
+type FacultyInput = 
+ record {
+   assignedClassIds: vec nat;
+   department: text;
+   designation: text;
+   email: text;
+   joinDate: Timestamp;
+   name: text;
+   phone: text;
+   subjectExpertise: vec text;
+ };
+type Faculty = 
+ record {
+   assignedClassIds: vec nat;
+   department: text;
+   designation: text;
+   email: text;
+   id: UserId;
+   joinDate: Timestamp;
+   name: text;
+   phone: text;
+   principalId: principal;
+   subjectExpertise: vec text;
+ };
+type EventType = 
+ variant {
+   academic;
+   cultural;
+   other;
+   social;
+   sports;
+ };
+type EventRecord = 
+ record {
+   createdAt: Timestamp;
+   createdBy: principal;
+   date: Timestamp;
+   description: text;
+   endDate: opt Timestamp;
+   eventType: EventType;
+   id: nat;
+   location: text;
+   organizer: text;
+   targetAudience: text;
+   title: text;
+ };
+type EventInput = 
+ record {
+   date: Timestamp;
+   description: text;
+   endDate: opt Timestamp;
+   eventType: EventType;
+   location: text;
+   organizer: text;
+   targetAudience: text;
+   title: text;
+ };
+type ClassInput = 
+ record {
+   assignedFacultyIds: vec UserId;
+   branch: text;
+   enrolledStudentIds: vec UserId;
+   name: text;
+   semester: nat;
+   subjectIds: vec nat;
+   year: nat;
+ };
+type Class = 
+ record {
+   assignedFacultyIds: vec UserId;
+   branch: text;
+   enrolledStudentIds: vec UserId;
+   id: nat;
+   name: text;
+   semester: nat;
+   subjectIds: vec nat;
+   year: nat;
+ };
+type ChatMessage = 
+ record {
+   contextType: text;
+   id: nat;
+   response: text;
+   studentId: UserId;
+   timestamp: Timestamp;
+   userQuery: text;
+ };
+type CGPAReport = 
+ record {
+   academicYear: text;
+   cgpa: float64;
+   semester: nat;
+   studentId: UserId;
+   studentName: text;
+   subjectGrades: vec record {
+                        grade: text;
+                        marks: float64;
+                        subjectName: text;
+                      };
+ };
+type BulkAttendanceInput = 
+ record {
+   classId: nat;
+   date: Timestamp;
+   records: vec record {
+                  status: AttendanceStatus;
+                  studentId: UserId;
+                };
+   subjectId: nat;
+ };
+type AttendanceStatus = 
+ variant {
+   absent;
+   present;
+ };
+type AttendanceRecord = 
+ record {
+   classId: nat;
+   date: Timestamp;
+   id: nat;
+   markedAt: Timestamp;
+   markedByFacultyId: UserId;
+   status: AttendanceStatus;
+   studentId: UserId;
+   subjectId: nat;
+ };
+type AttendancePrediction = 
+ record {
+   classesNeededFor75: int;
+   currentAttended: nat;
+   currentPercentage: float64;
+   currentTotal: nat;
+   predictedPercentage: float64;
+   recommendation: text;
+   studentId: UserId;
+   subjectId: nat;
+   subjectName: text;
+ };
+type AttendanceInput = 
+ record {
+   classId: nat;
+   date: Timestamp;
+   status: AttendanceStatus;
+   studentId: UserId;
+   subjectId: nat;
+ };
+service : {
+  addClass: (input: ClassInput) -> (nat);
+  addEvent: (input: EventInput) -> (nat);
+  addFaculty: (principalId: principal, input: FacultyInput) -> (UserId);
+  addFee: (input: FeeInput) -> (nat);
+  addStudent: (principalId: principal, input: StudentInput) -> (UserId);
+  addSubject: (input: SubjectInput) -> (nat);
+  assignUserRole: (targetPrincipal: principal, role: UserRole, linkedId:
+   opt UserId) -> ();
+  chatWithAI: (userMessage: text) -> (text);
+  deleteEvent: (id: nat) -> ();
+  getAtRiskStudents: (classId: nat) -> (vec StudentAttendanceSummary) query;
+  getAttendanceTrend: (studentId: UserId) -> (vec AttendanceRecord) query;
+  getClass: (id: nat) -> (opt Class) query;
+  getClassCGPAReports: (classId: nat, semester: nat, academicYear: text) ->
+   (vec CGPAReport) query;
+  getFaculty: (id: UserId) -> (opt Faculty) query;
+  getMyAttendance: () -> (vec AttendanceRecord) query;
+  getMyAttendancePredictions: () -> (vec AttendancePrediction) query;
+  getMyAttendanceSummary: () -> (vec StudentAttendanceSummary) query;
+  getMyCGPA: (semester: nat, academicYear: text) -> (opt CGPAReport) query;
+  getMyChatHistory: (limit: nat) -> (vec ChatMessage) query;
+  getMyFacultyProfile: () -> (opt Faculty) query;
+  getMyFees: () -> (vec FeeRecord) query;
+  getMyMarks: () -> (vec MarksRecord) query;
+  getMyProfile: () -> (opt UserProfile) query;
+  getMyStudentProfile: () -> (opt Student) query;
+  getMySubjects: () -> (vec Subject) query;
+  getSessionAttendance: (subjectId: nat, date: Timestamp) ->
+   (vec AttendanceRecord) query;
+  getStudent: (id: UserId) -> (opt Student) query;
+  getStudentAttendanceSummary: (studentId: UserId) ->
+   (vec StudentAttendanceSummary) query;
+  getStudentCGPA: (studentId: UserId, semester: nat, academicYear: text) ->
+   (opt CGPAReport) query;
+  getStudentFees: (studentId: UserId) -> (vec FeeRecord) query;
+  getStudentMarks: (studentId: UserId) -> (vec MarksRecord) query;
+  getStudentsByClass: (classId: nat) -> (vec Student) query;
+  getSubject: (id: nat) -> (opt Subject) query;
+  getSubjectMarks: (subjectId: nat) -> (vec MarksRecord) query;
+  getSubjectPrediction: (subjectId: nat) -> (opt AttendancePrediction) query;
+  getUpcomingEvents: () -> (vec EventRecord) query;
+  listAccounts: () -> (vec UserAccount) query;
+  listAllFees: () -> (vec FeeRecord) query;
+  listClasses: () -> (vec Class) query;
+  listEvents: () -> (vec EventRecord) query;
+  listFaculty: () -> (vec Faculty) query;
+  listStudents: () -> (vec Student) query;
+  listSubjects: () -> (vec Subject) query;
+  loginOrRegister: () -> (UserProfile);
+  markAttendance: (input: AttendanceInput) -> (nat);
+  markBulkAttendance: (input: BulkAttendanceInput) -> ();
+  recordFeePayment: (payment: FeePaymentInput) -> ();
+  seedDemoData: () -> ();
+  setGeminiApiKey: (key: text) -> ();
+  updateClass: (id: nat, input: ClassInput) -> ();
+  updateEvent: (id: nat, input: EventInput) -> ();
+  updateFaculty: (id: UserId, input: FacultyInput) -> ();
+  updateStudent: (id: UserId, input: StudentInput) -> ();
+  updateSubject: (id: nat, input: SubjectInput) -> ();
+  upsertMarks: (input: MarksInput) -> (nat);
+}

@@ -1,0 +1,24 @@
+{
+  "overview": "AI-powered college attendance management ERP with role-based dashboards for students, faculty, and admins. Features intelligent chatbot, attendance prediction, performance analytics, and green-white HITAM-style UI.",
+  "features": [
+    "Multi-role login (Student, Faculty, Admin)",
+    "Student dashboard with attendance color-coding and AI chatbot",
+    "Faculty attendance marking and risk detection",
+    "Admin management console with reports",
+    "AI assistant with attendance prediction formula",
+    "Performance analytics and charts",
+    "Fee details and academic register",
+    "Mobile responsive green-white ERP theme"
+  ],
+  "category": "productivity",
+  "tags": [
+    "education",
+    "attendance",
+    "erp",
+    "ai",
+    "analytics",
+    "college",
+    "management"
+  ],
+  "last_updated": "2026-04-19T10:36:42.783Z"
+}
